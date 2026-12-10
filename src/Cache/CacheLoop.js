@@ -1,5 +1,6 @@
 import FormatTime from '../Disp/BeautifyAndFormatting/FormatTime.js';
 import GetCPS from '../Disp/HelperFunctions/GetCPS.js';
+import { UpdateClickRates } from './CPS/ClickRates.js';
 import CacheAvgCPS from './CPS/CPS.js';
 import CacheCurrWrinklerCPS from './CPS/CurrWrinklerCPS.js';
 import CachePP from './PP/PP.js';
@@ -20,6 +21,7 @@ export default function LoopCache() {
   AllAmountTillNextAchievement(false);
   CacheCurrWrinklerCPS();
   CacheAvgCPS();
+  UpdateClickRates();
   CacheHeavenlyChipsPS();
 
   const cookiesToNext =

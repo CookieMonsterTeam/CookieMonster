@@ -13,6 +13,7 @@ import {
   CacheWrinklersNormal,
   CacheWrinklersTotal,
 } from '../../../Cache/VariablesAndData.js';
+import { GetClickRates } from '../../../Cache/CPS/ClickRates.js';
 import PopAllNormalWrinklers from '../../HelperFunctions/PopWrinklers.js';
 import { ClickTimes, CookieTimes } from '../../VariablesAndData.js';
 import GetCPS from '../../HelperFunctions/GetCPS.js';
@@ -181,6 +182,18 @@ export default function AddMenuStats(title) {
                 ],
             ),
           ),
+        ),
+      ),
+    );
+    const clickRates = GetClickRates();
+    stats.appendChild(
+      CreateElements.StatsListing(
+        'basic',
+        'Measured click rate (normal / in click frenzy)',
+        document.createTextNode(
+          `${clickRates.normal === undefined ? 'not yet measured' : Beautify(clickRates.normal, 1)} / ${
+            clickRates.buffMeasured ? Beautify(clickRates.buff, 1) : 'not yet measured'
+          }`,
         ),
       ),
     );

@@ -40,7 +40,8 @@ function ReplaceNativeGrimoireLaunch() {
   if (!HasReplaceNativeGrimoireLaunch && Game.Objects['Wizard tower'].minigameLoaded) {
     const { minigame } = Game.Objects['Wizard tower'];
     BackupGrimoireLaunch = minigame.launch;
-    BackupGrimoireLaunchMod = new Function( // eslint-disable-line no-new-func
+    // eslint-disable-next-line no-new-func
+    BackupGrimoireLaunchMod = new Function(
       `return ${minigame.launch
         .toString()
         .split('=this')
