@@ -36,8 +36,8 @@ export default function ReplaceNative() {
 
   BackupFunctions.tooltip = {};
   BackupFunctions.tooltip.draw = Game.tooltip.draw;
+  // eslint-disable-next-line no-new-func
   BackupFunctions.tooltip.drawMod = new Function(
-    // eslint-disable-line no-new-func
     `return ${Game.tooltip.draw.toString().split('this').join('Game.tooltip')}`,
   )();
   Game.tooltip.draw = function (from, text, origin) {
@@ -45,8 +45,8 @@ export default function ReplaceNative() {
   };
 
   BackupFunctions.tooltip.update = Game.tooltip.update;
+  // eslint-disable-next-line no-new-func
   BackupFunctions.tooltip.updateMod = new Function(
-    // eslint-disable-line no-new-func
     `return ${Game.tooltip.update.toString().split('this.').join('Game.tooltip.')}`,
   )();
   Game.tooltip.update = function () {
