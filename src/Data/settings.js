@@ -59,6 +59,14 @@ const settings = {
     'How much time average Cookie Clicks should consider',
     false,
   ),
+  GCUpgradePP: new settingClasses.SettingStandard(
+    1,
+    'bool',
+    'Calculation',
+    ['Golden cookie upgrades PP OFF', 'Golden cookie upgrades PP ON'],
+    'Give upgrades like Lucky day and Serendipity a bonus income and PP from the golden cookies they add, assuming you click every golden cookie. Counts Frenzy, Lucky, Building special and Click frenzy (at your measured click rate during click frenzies)',
+    true,
+  ),
   CalcWrink: new settingClasses.SettingStandardWithFunc(
     0,
     'bool',

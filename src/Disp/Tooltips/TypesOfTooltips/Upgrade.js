@@ -46,6 +46,10 @@ export default function Upgrade() {
             : '.'
         }01% of income)`;
       }
+      const { bonusGC } = CacheUpgrades[Game.UpgradesInStore[TooltipName].name];
+      if (bonusGC) {
+        l('CMTooltipIncome').textContent += ` [est. ${Beautify(bonusGC, 2)} from golden cookies]`;
+      }
       l('CMTooltipBorder').className =
         ColourTextPre + CacheUpgrades[Game.UpgradesInStore[TooltipName].name].colour;
     }

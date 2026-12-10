@@ -4,6 +4,7 @@ import BuildingGetPrice from '../../Sim/SimulationEvents/BuyBuilding.js';
 import BuyBuildingsBonusIncome from '../../Sim/SimulationEvents/BuyBuildingBonusIncome.js';
 import BuyUpgradesBonusIncome from '../../Sim/SimulationEvents/BuyUpgrades.js';
 import FillCMDCache from '../FillCMDCache.js';
+import GoldenCookieIncomeGain from './GoldenCookieIncome.js';
 import {
   CacheAverageGainBank,
   CacheAverageGainWrink,
@@ -56,6 +57,13 @@ function CacheUpgradeIncome() {
       CacheUpgrades[upgradeName] = {};
       if (bonusIncome[0]) CacheUpgrades[upgradeName].bonus = bonusIncome[0];
       if (bonusIncome[1]) CacheUpgrades[upgradeName].bonusMouse = bonusIncome[1];
+      if (Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.GCUpgradePP) {
+        const gcGain = GoldenCookieIncomeGain(upgradeName);
+        if (gcGain > 0) {
+          CacheUpgrades[upgradeName].bonusGC = gcGain;
+          CacheUpgrades[upgradeName].bonus = (CacheUpgrades[upgradeName].bonus || 0) + gcGain;
+        }
+      }
     }
   }
 }
